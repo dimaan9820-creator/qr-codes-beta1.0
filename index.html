@@ -1,34 +1,152 @@
-<!DOCTYPE html>
+[10.12.2026 21:45] StandUp: <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тестовая страница</title>
+    <title>Страница</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            background-color: #111;
+            /* Положи 1000159971.jpg рядом с этим HTML-файлом */
+            background: #060d1f url('1000159971.jpg') no-repeat center center / cover;
             color: white;
             font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Легкое затемнение для читаемости текста поверх фона */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 10, 25, 0.25);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 1. Верхняя левая зона (оставлена нетронутой по разметке) */
+        .top-left-reserved {
+            position: absolute;
+            top: 15%;
+            left: 0;
+            width: 25%;
+            height: 45%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* 2. Центральный блок ("ТУТ ТЕКСТ") */
+        .main-text-box {
+            margin-top: 17vh;
+            width: 82%;
+            max-width: 500px;
+            min-height: 36vh;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
-            margin: 0;
+            text-align: center;
+            padding: 24px;
+            background: rgba(8, 15, 34, 0.35);
+            backdrop-filter: blur(3px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            z-index: 2;
         }
 
-        a {
-            color: #4da6ff;
+        .main-text-box h1 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .main-text-box a {
+            color: #60a5fa;
             text-decoration: underline;
-            margin-top: 10px;
+            font-size: 16px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        /* 3. Нижний блок ("МЕСТО ДЛЯ ПРОМОКОДА") */
+        .promo-box {
+            margin-bottom: 8vh;
+            width: 78%;
+            max-width: 400px;
+            padding: 14px 20px;
+            background: rgba(10, 18, 38, 0.78);
+            backdrop-filter: blur(6px);
+            border: 1px dashed rgba(255, 255, 255, 0.55);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            z-index: 2;
+        }
+
+        .promo-box:hover {
+            background: rgba(15, 23, 42, 0.92);
+            transform: scale(1.02);
+        }
+
+        .promo-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #cbd5e1;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .promo-code {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #fbbf24;
         }
     </style>
 </head>
 <body>
 
-    <h1>это просто тест</h1>
-    <a href="#">якобы ссылка</a>
+    <div class="top-left-reserved"></div>
+
+    <main class="main-text-box">
+        <h1>это просто тест</h1>
+        <a href="#">якобы ссылка</a>
+    </main>
+
+    <div class="promo-box" onclick="copyPromo()" title="Нажми, чтобы скопировать">
+        <span class="promo-label" id="promo-status">Твой промокод (нажми, чтобы скопировать)</span>
+        <span class="promo-code" id="promo-text">WINTER2026</span>
+    </div>
+
+    <script>
+        function copyPromo() {
+const code = document.getElementById('promo-text').innerText;
+            const status = document.getElementById('promo-status');
+            
+            navigator.clipboard.writeText(code).then(() => {
+                status.innerText = 'Скопировано!';
+                status.style.color = '#4ade80';
+                setTimeout(() => {
+                    status.innerText = 'Твой промокод (нажми, чтобы скопировать)';
+                    status.style.color = '#cbd5e1';
+                }, 2000);
+            });
+        }
+    </script>
 
 </body>
 </html>
